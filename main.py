@@ -39,6 +39,10 @@ def check(joke: str) -> None:
         raise ValueError("joke is not exactly one sentence")
     if "!" in joke or "?" in joke:
         raise ValueError("joke has extra sentence-ending punctuation")
+    # One plain sentence, no smuggled second clause: a semicolon or
+    # colon can hide a second independent clause inside one sentence.
+    if ";" in joke or ":" in joke:
+        raise ValueError("joke has a semicolon or colon")
     # On-task guards: plainly about office life, in one office scene.
     lowered = joke.lower()
     if "sync" not in lowered and "meeting" not in lowered:
